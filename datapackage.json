@@ -120,7 +120,7 @@
           {
             "name": "share_of_us_gdp_percent",
             "type": "number",
-            "description": "Current-dollar GDP as a percentage of US GDP. The states add up to about 99.5%, because the US total includes government activity abroad.",
+            "description": "Current-dollar GDP as a percentage of US GDP. The states add up to between 99% and 99.5%, because the US total includes government activity abroad.",
             "constraints": {
               "minimum": 0
             }
@@ -199,7 +199,7 @@
           {
             "name": "share_of_us_gdp_percent",
             "type": "number",
-            "description": "Current-dollar GDP as a percentage of US GDP. The states add up to about 99.5%, because the US total includes government activity abroad.",
+            "description": "Current-dollar GDP as a percentage of US GDP. The states add up to between 99% and 99.5%, because the US total includes government activity abroad.",
             "constraints": {
               "minimum": 0
             }

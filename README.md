@@ -8,7 +8,7 @@ Updated annually, after the US Bureau of Economic Analysis (BEA) releases new st
 - **Texas overtook New York in 2006** and has stayed second ever since.
 - **The old industrial states have lost the most ground.** Michigan went from 3.5% of the US economy to 2.4%, the biggest fall of any state. Ohio, Illinois and Pennsylvania come next.
 - **Growth has been very uneven.** After inflation, North Dakota's economy is 2.9 times its 1997 size, Utah's 2.8 and Texas's 2.7. The country's has almost doubled. Louisiana's has grown by only 30%, the least of any state.
-- **New York produces about $123,000 per person, Mississippi $55,000.** New York has led the states every year since 2016. Mississippi has been last in every year of the series.
+- **New York produced about $123,000 per person in 2025, Mississippi $55,000.** New York has led the 50 states every year since 2016. Mississippi has been last in every year of the series, measured in the dollars of each year.
 
 ## Data
 
@@ -34,8 +34,8 @@ Each state's GDP split into 15 broad industries, from 2021.
 - **GDP per person is not income.** It measures what is produced in a place, including by commuters. That is why the District of Columbia, where many workers live in other states, shows $278,000 per person.
 - **Recent years change.** A new year first appears in spring as a preliminary estimate, and a fuller one replaces it in the autumn. The 2025 figures are the fuller ones, from September 2026, when BEA also revised 2018 to 2024.
 - **Inflation-adjusted figures don't add up.** Chained dollars can't be summed across states or industries. They also use national prices, so they don't show how cheap or expensive a state is.
-- **The states add up to 99.5% of US GDP.** The rest is the armed forces and other federal activity abroad.
-- **Real estate includes homeowners.** GDP counts the rent that owners would pay for their own homes, which helps make finance, insurance and real estate the largest industry in 44 of the 50 states.
+- **The states add up to a little less than US GDP,** 99.5% of it in 2025. The rest is the armed forces and other federal activity abroad.
+- **Real estate includes homeowners.** GDP [counts the rent](https://www.bea.gov/help/faq/488) that owners would pay for their own homes, which helps make finance, insurance and real estate the largest industry in 44 of the 50 states.
 
 For the national figure alone, over a longer period, see [US GDP](https://datahub.io/core/gdp-us).
 

@@ -7,7 +7,7 @@ States add up to $30,696,581 million of the US total of $30,861,292 million (99.
 Largest of the 15 industries in 2025: finance, insurance and real estate in 44 of the 50 states. Not in Alaska, New Mexico, West Virginia (government), Indiana, Louisiana (manufacturing), Washington (information), nor in the District of Columbia (government).
 
 Withheld cells: none marked (D) in SAGDP2 as of September 2026; 103 marked (L), less than $50,000, of which one falls in the lines and years used here: the District of Columbia's mining in 2021, left blank. Industry detail was not checked cell by cell against BEA's interactive tables.
-Not from the data: BEA released a preliminary 2025 on 9 April 2026, "based solely on quarterly data", and the fuller one on 30 September 2026, with 2018-2024 revised (https://www.bea.gov/information-updates-national-regional-economic-accounts). Commuters into the District of Columbia and imputed rent of homeowners: general knowledge of the accounts.
+Not from the data: BEA released a preliminary 2025 on 9 April 2026, "based solely on quarterly data", and the fuller one on 30 September 2026, with 2018-2024 revised (https://www.bea.gov/information-updates-national-regional-economic-accounts). Commuters into the District of Columbia: BEA table SAINC4, residence adjustment of -64.9 billion dollars in 2025. Rent of homeowners: https://www.bea.gov/help/faq/488.
 Overlap: datahub.io/core/gdp-us is the national figure only; us-state-population has population since 2020 only; nothing in Core had GDP by state.
 
 ```

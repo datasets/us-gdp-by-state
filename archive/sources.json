@@ -1,0 +1,38 @@
+{
+  "retrieved": "2026-12-23",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "zips": [
+    {
+      "name": "SAGDP.zip",
+      "url": "https://apps.bea.gov/regional/zip/SAGDP.zip",
+      "bytes": 10381511,
+      "sha256": "3d3c5bc7bd243138cd4ec07d6f5e862bdb533683a538c3a6db61aa2fbc7085ef"
+    },
+    {
+      "name": "SAINC.zip",
+      "url": "https://apps.bea.gov/regional/zip/SAINC.zip",
+      "bytes": 17620171,
+      "sha256": "cb28a9a200c71b48e283c4e4e6ef1b18524cb6c1edc31d7b768862c766ff770f"
+    }
+  ],
+  "files": [
+    {
+      "name": "SAGDP1.csv",
+      "from": "SAGDP.zip/SAGDP1__ALL_AREAS_1997_2025.csv",
+      "bytes": 171615,
+      "sha256": "b5037b2389f95802d3acbba5232f8b5363b4bdf01b36c10a2d0fb31551acaa37"
+    },
+    {
+      "name": "SAGDP2.csv",
+      "from": "SAGDP.zip/SAGDP2__ALL_AREAS_1997_2025.csv",
+      "bytes": 1740421,
+      "sha256": "cf28590ee0af3d1f5f10b5c7682cbf74c42fb3ea97cdd712374fa109cb3f9a0c"
+    },
+    {
+      "name": "SAINC1.csv",
+      "from": "SAINC.zip/SAINC1__ALL_AREAS_1929_2025.csv",
+      "bytes": 140809,
+      "sha256": "01cf803d3dec2653e9d5a350c959d7f0e5099927841e08ba0ad9896ce2ccd5f1"
+    }
+  ]
+}

@@ -1,0 +1,668 @@
+{
+  "name": "us-gdp-by-state",
+  "title": "US GDP by State: Total and per Person",
+  "description": "Gross domestic product of every US state since 1997: in current dollars, adjusted for inflation, per person and as a share of the US. After inflation, Texas's economy is 2.7 times its 1997 size; Louisiana's has grown by only 30%.",
+  "keywords": [
+    "gdp by state",
+    "us gdp by state",
+    "gdp per capita by state",
+    "real gdp by state",
+    "state gdp",
+    "largest state economies",
+    "richest states",
+    "california gdp",
+    "texas gdp",
+    "state economies",
+    "gdp by industry and state"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "US Public Domain",
+      "path": "https://www.bea.gov/about/policies-and-information/linking"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Bureau of Economic Analysis, GDP by State (tables SAGDP1 and SAGDP2)",
+      "path": "https://www.bea.gov/data/gdp/gdp-state"
+    },
+    {
+      "title": "US Bureau of Economic Analysis, State Annual Personal Income Summary (table SAINC1, population line)",
+      "path": "https://apps.bea.gov/regional/downloadzip.htm"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 600,
+    "gate": {
+      "minRows": 1479,
+      "key": [
+        "year",
+        "state"
+      ],
+      "maxKeyLoss": 0,
+      "dateField": "year",
+      "resources": {
+        "data/us-and-regions.csv": {
+          "minRows": 261,
+          "key": [
+            "year",
+            "area"
+          ],
+          "dateField": "year"
+        },
+        "data/gdp-by-industry.csv": {
+          "minRows": 3825,
+          "key": [
+            "year",
+            "state",
+            "industry"
+          ],
+          "dateField": "year"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/gdp-by-state.csv",
+      "name": "gdp-by-state",
+      "title": "GDP of each state, one row per state and year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "state"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year. The latest year is always revised later."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "State, or the District of Columbia."
+          },
+          {
+            "name": "state_code",
+            "type": "string",
+            "description": "Two-letter postal code."
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "description": "One of the eight regions BEA groups states into."
+          },
+          {
+            "name": "gdp_usd_millions",
+            "type": "number",
+            "description": "Gross domestic product of the state in millions of US dollars at the prices of the year, not adjusted for inflation.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "real_gdp_2017_usd_millions",
+            "type": "number",
+            "description": "GDP adjusted for inflation, in millions of chained 2017 dollars. Use it for growth over time; these values don't add up exactly across areas.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "share_of_us_gdp_percent",
+            "type": "number",
+            "description": "Current-dollar GDP as a percentage of US GDP. The states add up to about 99.5%, because the US total includes government activity abroad.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "Residents at mid-year, Census Bureau estimate as published by BEA. Blank if not out yet for the newest year.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "gdp_per_person_usd",
+            "type": "integer",
+            "description": "Current-dollar GDP divided by population, in US dollars. What is produced in the area, not what residents earn.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "real_gdp_per_person_2017_usd",
+            "type": "integer",
+            "description": "Inflation-adjusted GDP divided by population, in chained 2017 dollars.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/us-and-regions.csv",
+      "name": "us-and-regions",
+      "title": "GDP of the United States and its eight regions, one row per area and year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "area"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year. The latest year is always revised later."
+          },
+          {
+            "name": "area",
+            "type": "string",
+            "description": "United States, or one of BEA's eight regions. Kept apart from the states so that nothing is counted twice."
+          },
+          {
+            "name": "area_type",
+            "type": "string",
+            "description": "country or region."
+          },
+          {
+            "name": "gdp_usd_millions",
+            "type": "number",
+            "description": "Gross domestic product of the area in millions of US dollars at the prices of the year, not adjusted for inflation.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "real_gdp_2017_usd_millions",
+            "type": "number",
+            "description": "GDP adjusted for inflation, in millions of chained 2017 dollars. Use it for growth over time; these values don't add up exactly across areas.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "share_of_us_gdp_percent",
+            "type": "number",
+            "description": "Current-dollar GDP as a percentage of US GDP. The states add up to about 99.5%, because the US total includes government activity abroad.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "Residents at mid-year, Census Bureau estimate as published by BEA. Blank if not out yet for the newest year.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "gdp_per_person_usd",
+            "type": "integer",
+            "description": "Current-dollar GDP divided by population, in US dollars. What is produced in the area, not what residents earn.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "real_gdp_per_person_2017_usd",
+            "type": "integer",
+            "description": "Inflation-adjusted GDP divided by population, in chained 2017 dollars.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/gdp-by-industry.csv",
+      "name": "gdp-by-industry",
+      "title": "GDP of each state by broad industry since 2021",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "state",
+          "industry"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year. The latest year is always revised later."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "State, or the District of Columbia."
+          },
+          {
+            "name": "state_code",
+            "type": "string",
+            "description": "Two-letter postal code."
+          },
+          {
+            "name": "industry",
+            "type": "string",
+            "description": "One of 15 broad industries, which together make up all of a state's GDP. Government includes public schools, the armed forces and government-run enterprises."
+          },
+          {
+            "name": "gdp_usd_millions",
+            "type": "number",
+            "description": "Value added by the industry in millions of US dollars at the prices of the year. Blank in one case (mining in the District of Columbia, 2021), where BEA says only that it is under $50,000."
+          },
+          {
+            "name": "share_of_state_gdp_percent",
+            "type": "number",
+            "description": "Percentage of the state's GDP."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "share-of-us-economy",
+      "title": "Texas's share of the US economy has risen from 7% to 9.5% since 1997, the biggest gain of any state",
+      "description": "Change in each state's share of US GDP between 1997 and 2025, in percentage points, for the 21 states that moved by at least 0.2. Labels give the share in both years. Texas, California and Florida gained most. Michigan lost most, followed by Ohio, Illinois and Pennsylvania.",
+      "resources": [
+        "gdp-by-state"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": {
+          "step": 22
+        },
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.share_of_us_gdp_percent)",
+            "as": "s"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "filter": "datum.yr === 1997 || datum.yr === datum.last"
+          },
+          {
+            "calculate": "datum.yr === 1997 ? datum.s : 0",
+            "as": "s0"
+          },
+          {
+            "calculate": "datum.yr === 1997 ? 0 : datum.s",
+            "as": "s1"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "sum",
+                "field": "s0",
+                "as": "a"
+              },
+              {
+                "op": "sum",
+                "field": "s1",
+                "as": "b"
+              }
+            ],
+            "groupby": [
+              "state"
+            ]
+          },
+          {
+            "calculate": "datum.b - datum.a",
+            "as": "v"
+          },
+          {
+            "filter": "abs(datum.v) >= 0.2"
+          },
+          {
+            "calculate": "format(datum.a, '.1f') + '% to ' + format(datum.b, '.1f') + '%'",
+            "as": "lab"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "state",
+            "type": "nominal",
+            "title": null,
+            "sort": {
+              "field": "v",
+              "op": "max",
+              "order": "descending"
+            },
+            "axis": {
+              "ticks": false,
+              "domain": false,
+              "labelFontSize": 12,
+              "labelLimit": 160
+            }
+          },
+          "x": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Change in share of US GDP since 1997, percentage points",
+            "scale": {
+              "domain": [
+                -1.9,
+                3.2
+              ],
+              "nice": false
+            },
+            "axis": {
+              "values": [
+                -1,
+                0,
+                1,
+                2
+              ],
+              "grid": false,
+              "labelExpr": "datum.value > 0 ? '+' + datum.value : datum.value < 0 ? '−' + abs(datum.value) : '0'"
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "condition": {
+                  "test": "datum.v > 0",
+                  "value": "#111827"
+                },
+                "value": "#8b929d"
+              },
+              "tooltip": [
+                {
+                  "field": "state",
+                  "title": "State"
+                },
+                {
+                  "field": "a",
+                  "title": "Share in 1997, %",
+                  "format": ".2f"
+                },
+                {
+                  "field": "b",
+                  "title": "Latest share, %",
+                  "format": ".2f"
+                },
+                {
+                  "field": "v",
+                  "title": "Change, points",
+                  "format": "+.2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.v > 0"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "fontSize": 12,
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.v < 0"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -6,
+              "fontSize": 12,
+              "color": "#4b5563"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "gdp-per-person",
+      "title": "New York produces more than twice as much per person as Mississippi",
+      "description": "GDP per person in each of the 50 states in 2025, in dollars of that year. New York comes first at about $123,000 and Mississippi last at $55,000; the dashed line marks the US average, about $90,000. The District of Columbia is left out: many who work there live in other states, which lifts its figure to $278,000.",
+      "resources": [
+        "gdp-by-state"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": {
+          "step": 17
+        },
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "filter": "datum.yr === datum.last"
+          },
+          {
+            "calculate": "toNumber(datum.gdp_per_person_usd)",
+            "as": "v"
+          },
+          {
+            "calculate": "toNumber(datum.population)",
+            "as": "p"
+          },
+          {
+            "calculate": "toNumber(datum.gdp_usd_millions)",
+            "as": "g"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "sum",
+                "field": "g",
+                "as": "G"
+              },
+              {
+                "op": "sum",
+                "field": "p",
+                "as": "P"
+              }
+            ]
+          },
+          {
+            "calculate": "1000000 * datum.G / datum.P",
+            "as": "avg"
+          },
+          {
+            "filter": "datum.state !== 'District of Columbia'"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "v",
+                "as": "hi"
+              },
+              {
+                "op": "min",
+                "field": "v",
+                "as": "lo"
+              }
+            ]
+          },
+          {
+            "calculate": "'$' + format(datum.v / 1000, '.0f') + ',000'",
+            "as": "lab"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "state",
+            "type": "nominal",
+            "title": null,
+            "sort": {
+              "field": "v",
+              "op": "max",
+              "order": "descending"
+            },
+            "axis": {
+              "ticks": false,
+              "domain": false,
+              "labelFontSize": 12,
+              "labelLimit": 160
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "x": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "GDP per person, US dollars",
+                "scale": {
+                  "domain": [
+                    0,
+                    130000
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "values": [
+                    0,
+                    30000,
+                    60000,
+                    90000,
+                    120000
+                  ],
+                  "format": "$,d",
+                  "orient": "top",
+                  "grid": false
+                }
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.v === datum.hi || datum.v === datum.lo",
+                  "value": "#111827"
+                },
+                "value": "#b6bcc6"
+              },
+              "tooltip": [
+                {
+                  "field": "state",
+                  "title": "State"
+                },
+                {
+                  "field": "v",
+                  "title": "GDP per person",
+                  "format": "$,d"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "fontSize": 11
+            },
+            "encoding": {
+              "x": {
+                "datum": 0,
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "lab"
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.v === datum.hi || datum.v === datum.lo",
+                  "value": "#ffffff"
+                },
+                "value": "#111827"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "rule",
+              "color": "#111827",
+              "strokeDash": [
+                4,
+                4
+              ],
+              "strokeWidth": 1
+            },
+            "encoding": {
+              "x": {
+                "aggregate": "max",
+                "field": "avg",
+                "type": "quantitative"
+              },
+              "y": null
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

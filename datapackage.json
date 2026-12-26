@@ -374,8 +374,8 @@
             "title": "Change in share of US GDP since 1997, percentage points",
             "scale": {
               "domain": [
-                -1.9,
-                3.2
+                -1.4,
+                4.1
               ],
               "nice": false
             },
@@ -454,14 +454,17 @@
             ],
             "mark": {
               "type": "text",
-              "align": "right",
-              "dx": -6,
+              "align": "left",
+              "dx": 6,
               "fontSize": 12,
               "color": "#4b5563"
             },
             "encoding": {
               "text": {
                 "field": "lab"
+              },
+              "x": {
+                "datum": 0
               }
             }
           }

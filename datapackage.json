@@ -371,7 +371,7 @@
           "x": {
             "field": "v",
             "type": "quantitative",
-            "title": "Change in share of US GDP since 1997, percentage points",
+            "title": "Change since 1997, percentage points",
             "scale": {
               "domain": [
                 -1.4,
